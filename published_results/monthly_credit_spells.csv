@@ -1,0 +1,3 @@
+candidate,complete_spells,wins,best_start,best_end,best_factor,relative_without_best
+monthly_credit_lag1,12,6,2008-02-01,2009-04-01,1.6803416346950593,-0.1954264411392267
+monthly_credit_lag2,13,4,2008-03-03,2009-05-01,1.481067515301973,-0.28947313432182253

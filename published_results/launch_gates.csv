@@ -1,0 +1,5 @@
+candidate,wins_primary,wins_zero_cash,wins_cost20,wins_cost20_delay,wins_two_of_three_eras,has_five_completed_spells,positive_without_best_spell,positive_both_simultaneous_lower_bounds,passes
+transfer_week,False,False,False,False,False,True,False,False,False
+transfer_month,False,False,False,True,True,True,False,False,False
+recovery_breakout_week,False,False,False,False,False,True,False,False,False
+vol_target_month,False,False,False,False,False,True,False,False,False

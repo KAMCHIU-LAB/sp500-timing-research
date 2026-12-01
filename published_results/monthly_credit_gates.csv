@@ -1,0 +1,3 @@
+candidate,wins_primary,wins_zero_cash,wins_cost20,wins_cost20_delay,wins_two_of_three_eras,has_five_completed_spells,positive_without_best_spell,positive_both_simultaneous_lower_bounds,passes
+monthly_credit_lag1,True,True,True,True,False,True,False,False,False
+monthly_credit_lag2,True,False,True,False,True,True,False,False,False

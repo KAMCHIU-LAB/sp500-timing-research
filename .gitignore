@@ -1,0 +1,22 @@
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+
+# Locally supplied snapshots and generated market-level output.
+/raw/
+/data/
+/results/
+/reference/inputs/
+/reference/inputs_external/
+/reference/legacy_inputs/
+/reference/results/
+/reference/transfer_results/
+/thresholds/*.csv
+*.zip
+*.xls
+*.xlsx
+*.pem
+*.key
