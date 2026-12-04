@@ -1,6 +1,8 @@
 # S&P 500 择时研究
 
-系列入口见[美股与全球指数投资研究](https://github.com/KAMCHIU-LAB/us-market-index-research)，涵盖宽基选择、长期配置、风格和估值。
+[English](README.en.md) · **简体中文**
+
+系列入口见[美股与全球指数投资研究](https://github.com/KAMCHIU-LAB/equity-index-research)，涵盖宽基选择、长期配置、风格和估值。
 
 **项目定位是为标普 500 长持组合提供一道兜底撤离告警。** 当标普 12 个月动量转负，且 Moody’s Baa 与 Aaa 企业债利差在三个月内明显扩大，规则会标记股市和信用市场同步转弱，提示复核风险敞口和撤离预案。研究用可复算的历史规则检验这种告警何时有价值，以及单次危机对长期回测贡献了多少。
 
