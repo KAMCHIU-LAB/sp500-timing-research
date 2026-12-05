@@ -10,6 +10,27 @@
 
 从 1957 年 3 月 4 日标普 500 正式发布起，到 2026 年 11 月 30 日收盘，研究只持有标普 500 或美元现金的可解释择时规则。基准为同期含分红标普 500 长持。历史包含 17,554 个日收盘、837 个月。1988 年以前的日总回报由价格与估算分红重建。模拟以美元计，单边成本 5 个基点，默认在信号产生后的下一交易日收盘成交。
 
+## 架构与调用链
+
+```mermaid
+flowchart LR
+    A[本地价格、分红、现金代理与信用快照] --> B[dataset.py 校验指纹并整理输入]
+    B --> C[backtest.py 回测信号与成交]
+    B --> D[月频信用与阈值补充实验]
+    C --> E[主回测日账本与候选策略结果]
+    E --> D
+    D --> H[补充实验结果]
+    H --> F[verify_publication.py 比对汇总]
+    C --> J[主回测汇总]
+    J --> F
+    E --> I[verify_external.py 独立复算日账本]
+    G[已发布汇总结果] --> F
+```
+
+完整回放使用 Python 3.12、NumPy、pandas 和 xlrd。导入工具按 SHA-256 校验并准备原始研究快照。月频信用和阈值实验复用主回测逻辑与部分产物，独立核验脚本根据主回测日账本复算成交、费用和净值。 [依赖](requirements.txt) · [数据与回放指南](docs/data-and-replay.md) · [主回测](backtest.py) · [月频信用](monthly_credit.py) · [阈值实验](thresholds/threshold_study.py) · [独立复算](verify_external.py)
+
+价格和信用原始快照与日账本留在本地，仓库随附冻结的汇总结果。无原始快照时可直接检查该汇总，具备匹配输入时使用 `--compare-replay` 对照复算结果。 [汇总结果](published_results) · [发布核验](verify_publication.py)
+
 ## 主要结果
 
 | 年化复合收益 | 1957 年起 | 近 50 年 | 近 20 年 | 近 10 年 |

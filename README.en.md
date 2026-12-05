@@ -4,6 +4,27 @@
 
 When both equities and corporate credit weaken, does a risk alert for a long-term S&P 500 holding supply information worth acting on? This project tests a monthly rule against dividend-inclusive buy-and-hold. The broader [equity index research collection](https://github.com/KAMCHIU-LAB/equity-index-research/blob/main/README.en.md) covers allocation, factors and valuation.
 
+## Architecture and execution
+
+```mermaid
+flowchart LR
+    A[Local price, dividend, cash proxy and credit snapshots] --> B[dataset.py checks hashes and prepares inputs]
+    B --> C[backtest.py replays signals and trades]
+    B --> D[Monthly credit and threshold studies]
+    C --> E[Main daily ledger and candidate results]
+    E --> D
+    D --> H[Supplemental study results]
+    H --> F[verify_publication.py compares aggregates]
+    C --> J[Main replay aggregates]
+    J --> F
+    E --> I[verify_external.py independently checks the daily ledger]
+    G[Published summary results] --> F
+```
+
+The full replay uses Python 3.12, NumPy, pandas and xlrd. The importer checks SHA-256 before preparing the original study data. The monthly credit and threshold studies reuse backtest logic and some of its results. A separate script recomputes trades, costs and portfolio values from the main daily ledger. [Dependencies](requirements.txt) · [Data and replay guide](docs/data-and-replay.en.md) · [Backtest](backtest.py) · [Monthly credit](monthly_credit.py) · [Threshold study](thresholds/threshold_study.py) · [Independent replay check](verify_external.py)
+
+Raw price and credit snapshots and the daily ledger stay local. The repository includes frozen summary results that can be checked directly. With matching inputs, `--compare-replay` also checks regenerated results. [Published results](published_results) · [Publication verifier](verify_publication.py)
+
 ## Signal and execution
 
 At month-end, the rule moves from the S&P 500 to U.S. dollar cash when 12-month equity momentum is negative and the Moody's Baa–Aaa spread has widened by at least the chosen threshold over three months. It returns to equities when the index is above its ten-month moving average or the three-month spread change is no longer positive. The default backtest trades at the next trading day's close with a one-way cost of five basis points.
